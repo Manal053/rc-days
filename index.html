@@ -111,17 +111,18 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,13,14,.94);backdrop-f
 .facts dt{color:var(--mute)}.facts dd{margin:0}
 .demoNote{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:#2a2100;border:1px solid #5c4a10;color:var(--gold);font-size:15px;margin-bottom:14px}
 .demoNote svg{flex:none;width:20px;height:20px;margin-top:3px;stroke:currentColor;fill:none;stroke-width:2}
-.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--red);background:linear-gradient(120deg,#2b0a10 0%,var(--card) 60%);box-shadow:0 20px 60px rgba(227,18,45,.12)}
-.feat .pic{position:relative;min-height:280px;background:#1d1d21}
+.feat{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--red);background:linear-gradient(120deg,#2b0a10 0%,var(--card) 60%);box-shadow:0 20px 60px rgba(227,18,45,.12)}
+.feat .pic{position:relative;min-height:220px;background:#1d1d21}
 .feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feat .in{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
-.feat h3{font-size:clamp(26px,3.4vw,38px);font-weight:800}
-.feat .when{display:grid;gap:6px;font-size:16px}
+.feat .partners{font-size:13px;color:var(--mute)}
+.feat .in{padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:8px}
+.feat h3{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+.feat .when{display:grid;gap:4px;font-size:15px}
 .big{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.big .d{font:800 clamp(44px,6vw,64px)/.9 var(--disp)}
-.big .d small{display:block;font:600 15px var(--body);color:#ffd6dc;margin-top:6px}
+.big .d{font:800 clamp(28px,3.4vw,38px)/.95 var(--disp)}
+.big .d small{display:block;font:600 13px var(--body);color:#ffd6dc;margin-top:4px}
 .big .cd{padding:8px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
-@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .pic{min-height:0;aspect-ratio:16/10}}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .pic{min-height:0;aspect-ratio:16/9;max-height:200px}}
 .when span{display:flex;gap:8px;align-items:center}
 .when svg{flex:none;width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:2}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -193,24 +194,6 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
  </div>
 </section>
 
-<section class="band alt" id="events">
- <div class="wrap">
-  <div class="head"><div><p class="kick" data-t="evKick"></p><h2 data-t="evTitle"></h2><p data-t="evSub"></p></div></div>
-  <div id="evUp"></div>
-  <div class="sub"><h3 data-t="pastEv"></h3><div class="rnav" data-for="evPast"></div></div>
-  <div class="track wide" id="evPast"></div>
- </div>
-</section>
-
-<section class="band" id="activities">
- <div class="wrap">
-  <div class="head"><div><p class="kick" data-t="acKick"></p><h2 data-t="acTitle"></h2><p data-t="acSub"></p></div></div>
-  <div id="acUp"></div>
-  <div class="sub"><h3 data-t="pastAc"></h3><div class="rnav" data-for="acPast"></div></div>
-  <div class="track wide" id="acPast"></div>
- </div>
-</section>
-
 <section class="band alt" id="about">
  <div class="wrap">
   <div class="head"><div><p class="kick" data-t="aboutKick"></p><h2 data-t="aboutTitle"></h2></div></div>
@@ -223,6 +206,25 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   </div>
  </div>
 </section>
+
+<section class="band" id="events">
+ <div class="wrap">
+  <div class="head"><div><p class="kick" data-t="evKick"></p><h2 data-t="evTitle"></h2><p data-t="evSub"></p></div></div>
+  <div id="evUp"></div>
+  <div class="sub"><h3 data-t="pastEv"></h3><div class="rnav" data-for="evPast"></div></div>
+  <div class="track wide" id="evPast"></div>
+ </div>
+</section>
+
+<section class="band alt" id="activities">
+ <div class="wrap">
+  <div class="head"><div><p class="kick" data-t="acKick"></p><h2 data-t="acTitle"></h2><p data-t="acSub"></p></div></div>
+  <div id="acUp"></div>
+  <div class="sub"><h3 data-t="pastAc"></h3><div class="rnav" data-for="acPast"></div></div>
+  <div class="track wide" id="acPast"></div>
+ </div>
+</section>
+
 
 <section class="band" id="videos">
  <div class="wrap">
@@ -245,6 +247,8 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
    <a href="https://wa.me/966504185363" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M16.9 14.3c-.3-.1-1.6-.8-1.8-.9-.3-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.700 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.300-.1 0-.3-.1-.6-.2z"/></svg><span><b>WhatsApp</b><span class="mute">050 418 5363</span></span></a>
    <a href="https://www.instagram.com/rc_days" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#f4f4f2" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#e3122d" stroke="none"/></svg><span><b>Instagram</b><span class="mute">@rc_days</span></span></a>
    <a href="https://www.tiktok.com/@rc_days" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#25f4ee" d="M15.2 3.5c.4 2 1.8 3.6 3.8 3.9v2.6a7 7 0 0 1-3.8-1.2v5.9a5.4 5.4 0 1 1-5.4-5.4h.5v2.7a2.7 2.7 0 1 0 2.2 2.7V3.5z" transform="translate(-.8 .6)"/><path fill="#fe2c55" d="M15.2 3.5c.4 2 1.8 3.6 3.8 3.9v2.6a7 7 0 0 1-3.8-1.2v5.9a5.4 5.4 0 1 1-5.4-5.4h.5v2.7a2.7 2.7 0 1 0 2.2 2.7V3.5z" transform="translate(.8 -.6)"/><path fill="#f4f4f2" d="M15.2 3.5c.4 2 1.8 3.6 3.8 3.9v2.6a7 7 0 0 1-3.8-1.2v5.9a5.4 5.4 0 1 1-5.4-5.4h.5v2.7a2.7 2.7 0 1 0 2.2 2.7V3.5z"/></svg><span><b>TikTok</b><span class="mute">@rc_days</span></span></a>
+   <a href="https://x.com/rc_days" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#f4f4f2" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span><b>X</b><span class="mute">@rc_days</span></span></a>
+   <a href="https://www.facebook.com/rc_days" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path fill="#fff" d="M13.3 21.9v-7h2.3l.4-2.8h-2.7v-1.8c0-.8.3-1.4 1.4-1.4H16V6.4a20 20 0 0 0-2.2-.1c-2.2 0-3.6 1.3-3.6 3.7v2.1H7.8v2.8h2.4v7z"/></svg><span><b>Facebook</b><span class="mute">rc_days</span></span></a>
    <a href="https://www.youtube.com/@RC_days" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#e3122d" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8z"/><path fill="#fff" d="M9.8 15.1 15.6 12 9.8 8.9z"/></svg><span><b>YouTube</b><span class="mute">@RC_days</span></span></a>
   </div>
  </div>
@@ -264,12 +268,13 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
    date:"" = past item with no confirmed date (shown after dated ones; order sets their order).
    demo:true = preview-only sample. DELETE ALL DEMO ITEMS before announcing real ones. */
 const EVENTS=[
- {demo:true,date:"2027-01-08T19:00",img:"img/p-drift-car.jpg",
-  en:{t:"Indoor Drift Night",time:"7:00 PM – 11:00 PM",loc:"Indoor track, Riyadh (venue to be announced)",classes:"RWD drift",d:"Tandem runs and style judging on an indoor track."},
-  ar:{t:"ليلة الدرفت الداخلية",time:"٧:٠٠ م – ١١:٠٠ م",loc:"حلبة داخلية، الرياض (يُعلن المكان لاحقًا)",classes:"درفت دفع خلفي",d:"جولات ثنائية وتحكيم أسلوب على حلبة داخلية."}},
- {demo:true,date:"2026-12-11T15:00",img:"img/p-sand-skill-buggy.jpg",
-  en:{t:"Winter Sand Sprint",time:"3:00 PM – 6:00 PM",loc:"Rawdat Al-Kharrarah, Al-Muzahmiyah",classes:"Open electric · Open petrol",d:"A timed sprint on a short dune course; the fastest clean run wins."},
-  ar:{t:"سباق الرمال الشتوي",time:"٣:٠٠ م – ٦:٠٠ م",loc:"روضة الخرارة، المزاحمية",classes:"كهرب مفتوح · بنزين مفتوح",d:"سباق بالزمن على مسار رملي قصير، والفوز لأسرع جولة نظيفة."}},
+ {date:"2026-12-18T16:00",until:"2026-12-19T23:59",img:"img/skyline-misk-grid.jpg",poster:"img/poster-skyline-misk.jpg",link:"https://www.instagram.com/rc_days",
+  en:{t:"SKYLINE × MISK RC Experience",range:"18–19 December",time:"4:00 PM – midnight, both days",loc:"Al Malfa Hall, Skyline Misk, Irqah, west Riyadh",classes:"Crawler · Drift · First drive · Carpet jumps",when:"18–19 Dec 2026, 4:00 PM – midnight",
+   d:"Four experiences, one thrill: crawler rock challenges, drift, first-drive sessions for beginners and indoor carpet jumps, plus RC clubs, hobby shops, food and coffee.",
+   partners:"With Saudi IMAC, RC Car Sports Club, Hawaya RC and First Car RC Hobby"},
+  ar:{t:"تجربة SKYLINE × MISK للسيارات اللاسلكية",range:"١٨–١٩ ديسمبر",time:"٤ عصرًا – ١٢ منتصف الليل، اليومين",loc:"قاعة الملفى، سكايلاين مسك، حي عرقة غرب الرياض",classes:"الكراولر · الدرفت · القيادة الأولى · قفزات الكاربت",when:"١٨–١٩ ديسمبر ٢٠٢٦، ٤ عصرًا – ١٢ منتصف الليل",
+   d:"أربع تجارب. حماس واحد: تحديات الصخور للكراولر، والدرفت، والقيادة الأولى للمبتدئين، وقفزات الكاربت على مسار داخلي، مع أركان الأندية والمحلات والمأكولات والقهوة.",
+   partners:"بمشاركة الفريق السعودي IMAC، ونادي رياضات السيارات اللاسلكية، وهواية RC، وFirst Car RC Hobby"}},
  {date:"2026-11-20T14:00",img:"img/poster-sand-skill.jpg",poster:true,link:"https://www.instagram.com/rc_days",
   en:{t:"First Sand Skill Championship",when:"Fri 20 Nov 2026, 2:00 PM",loc:"Al-Kharrarah, Al-Muzahmiyah",classes:"Open electric · Open petrol",d:"Driving skill and car control on sand, decided by the fastest time. With @rcrcksa."},
   ar:{t:"بطولة المهارة الرملية الأولى",when:"الجمعة ٢٠ نوفمبر ٢٠٢٦، ٢ ظهرًا",loc:"الخرارة، المزاحمية",classes:"كهرب مفتوح · بنزين مفتوح",d:"مهارة القيادة والتحكم على الرمل بأسرع زمن. بالتعاون مع @rcrcksa."}},
@@ -281,9 +286,9 @@ const EVENTS=[
   ar:{t:"مونستر جام فري ستايل الكهربائي",when:"الجمعة ٣١ يوليو ٢٠٢٦، ٦ م – ١٢ ص",loc:"حديقة الديم، المونسية",classes:"كهربائية مفتوحة (بدون قيود للحجم)",d:"استعراض حر لسيارات المونستر الكهربائية، دقيقة لكل متسابق."}}
 ];
 const ACTIVITIES=[
- {demo:true,date:"2026-12-05T16:00",img:"img/p-cherokee-crawler.jpg",
-  en:{t:"Friday Crawler Meet",time:"4:00 PM – 7:00 PM",loc:"Riyadh (spot to be announced)",classes:"Scale crawlers",d:"A relaxed rock-crawling session: trails, setups and tips for newcomers."},
-  ar:{t:"تجمّع الجمعة للكراولر",time:"٤:٠٠ م – ٧:٠٠ م",loc:"الرياض (يُعلن المكان لاحقًا)",classes:"كراولر",d:"جلسة كراولر على الصخور: مسارات وإعدادات ونصائح للمبتدئين."}},
+ {demo:true,date:"2026-12-05T15:00",img:"img/p-sand-hill-buggy.jpg",
+  en:{t:"Friday Dune Run",time:"3:00 PM – sunset",loc:"Riyadh outskirts (spot to be announced)",classes:"Buggies · Trucks",d:"A desert outing for sand runs, hill climbs and setup tips for newcomers."},
+  ar:{t:"طلعة الجمعة للطعوس",time:"٣ عصرًا – المغرب",loc:"ضواحي الرياض (يُعلن المكان لاحقًا)",classes:"باقي · تراك",d:"طلعة برية لجولات الرمل وصعود التلال ونصائح إعدادات للمبتدئين."}},
  {date:"",order:1,img:"img/yt1.jpg",link:"https://www.youtube.com/@RC_days/videos",
   en:{t:"Final gathering before the championship",d:"Testing the championship timing sensor and last trial runs."},
   ar:{t:"التجمع الأخير قبل البطولة",d:"تجربة سنسر البطولة والتجارب الأخيرة."}},
@@ -331,7 +336,7 @@ pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="1
 tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>'};
 
 const T={
-en:{nav:["Home","Events","Activities","About","Videos","Gallery","Contact"],
+en:{nav:["Home","About","Events","Activities","Videos","Gallery","Contact"],
 heroKick:"Riyadh · Radio-controlled motorsport",heroTitle:"Passion in your hands.",
 heroLede:"RC Days is Saudi Arabia's RC community: championships, desert runs, drift, crawlers and monster trucks.",
 altBuggy:"RC buggy climbing the sand hill",altDrift:"RC drift car close-up",altCrawler:"Toyota Land Cruiser RC crawler among palm trees",
@@ -351,7 +356,7 @@ vidKick:"Highlights",vidTitle:"Videos",vidAll:"All videos on YouTube →",
 galKick:"Gallery",galTitle:"Photos",galNote:"Swipe, then tap a photo to enlarge.",
 conKick:"Stay connected",conTitle:"Contact & follow us",
 footC:"© RC Days Riyadh",langBtn:"العربية",close:"Close",prev:"Previous",next:"Next"},
-ar:{nav:["الرئيسية","الفعاليات","الأنشطة","عن ارسي دايز","الفيديوهات","الصور","تواصل معنا"],
+ar:{nav:["الرئيسية","عن ارسي دايز","الفعاليات","الأنشطة","الفيديوهات","الصور","تواصل معنا"],
 heroKick:"الرياض · رياضة السيارات اللاسلكية",heroTitle:"شغفك.. بين يديك",
 heroLede:"ارسي دايز مجتمع السيارات اللاسلكية في المملكة: بطولات، طلعات برية، درفت، كراولر، ومونستر.",
 altBuggy:"سيارة لاسلكية تصعد التل الرملي",altDrift:"لقطة قريبة لسيارة درفت لاسلكية",altCrawler:"كراولر تويوتا لاند كروزر لاسلكي بين النخيل",
@@ -373,8 +378,8 @@ conKick:"ابقَ على تواصل",conTitle:"تواصل معنا وتابعن�
 footC:"© RC Days Riyadh",langBtn:"English",close:"إغلاق",prev:"السابق",next:"التالي"}};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const navIds=["home","events","activities","about","videos","gallery","contact"];
-const tileIds=["events","activities","about","videos","gallery","contact"];
+const navIds=["home","about","events","activities","videos","gallery","contact"];
+const tileIds=["about","events","activities","videos","gallery","contact"];
 const $=id=>document.getElementById(id);
 const ext='target="_blank" rel="noopener"';
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||""}</svg>`;
@@ -382,7 +387,7 @@ let L="en";
 try{const s=localStorage.getItem("rcdays-lang");if(s==="ar"||s==="en")L=s}catch(e){}
 
 const ts=e=>e.date?Date.parse(e.date+":00+03:00"):NaN;
-const split=list=>{const now=Date.now(),up=[],past=[];list.forEach(e=>{const t=ts(e);(!isNaN(t)&&t>=now-6*3600e3?up:past).push({...e,ts:t})});
+const split=list=>{const now=Date.now(),up=[],past=[];list.forEach(e=>{const t=ts(e),u=e.until?Date.parse(e.until+":00+03:00"):t+6*3600e3;(!isNaN(t)&&u>=now?up:past).push({...e,ts:t})});
  up.sort((a,b)=>a.ts-b.ts);past.sort((a,b)=>(isNaN(b.ts)?-1:b.ts)-(isNaN(a.ts)?-1:a.ts)||(a.order||0)-(b.order||0));return{up,past}};
 const dayDiff=t=>{const d=new Date(t+3*3600e3),n=new Date(Date.now()+3*3600e3);return Math.round((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))/864e5)};
 const fmt=(t,o)=>new Intl.DateTimeFormat(L==="ar"?"ar-SA-u-ca-gregory":"en-GB",{timeZone:"Asia/Riyadh",...o}).format(t);
@@ -395,12 +400,12 @@ function renderUp(id,list){const t=T[L];
  const tags=e=>`<div class="tags">${e===f?`<span class="tag next">${esc(t.nextTag)}</span>`:""}${e.demo?`<span class="tag demo">${esc(t.demoTag)}</span>`:""}</div>`;
  const when=x=>`<div class="when"><span>${svg("clock")}${esc(x.time||"")}</span><span>${svg("pin")}${esc(x.loc||"")}</span>${x.classes?`<span class="mute">${svg("tag")}${esc(x.classes)}</span>`:""}</div>`;
  $(id).innerHTML=note+`<article class="feat"><div class="pic"><img src="${f.img}" alt="${esc(x.t)}"></div><div class="in">${tags(f)}<h3>${esc(x.t)}</h3><p class="mute" style="margin:0">${esc(x.d)}</p>${when(x)}
-  <div class="big"><div class="d">${esc(fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span></div></div></article>`
+  ${x.partners?`<p class="partners" style="margin:0">${esc(x.partners)}</p>`:""}<div class="big"><div class="d">${esc(x.range||fmt(f.ts,{day:"numeric",month:"long"}))}<small>${esc(fmt(f.ts,{weekday:"long",year:"numeric"}))}</small></div><span class="cd">${esc(countdown(f.ts))}</span>${f.link?`<a class="go" style="margin:0;padding:0;align-self:center" href="${esc(f.link)}" ${ext}>${esc(f.link.includes("youtube")?t.srcYt:t.srcIg)}</a>`:""}</div></div></article>`
   +(rest.length?`<div class="rows">${rest.map(e=>{const y=e[L];return `<article class="row"><div class="date"><small>${esc(fmt(e.ts,{weekday:"short"}))}</small><b>${esc(fmt(e.ts,{day:"numeric"}))}</b><small>${esc(fmt(e.ts,{month:"short",year:"numeric"}))}</small></div><div>${tags(e)}<h3 style="margin-top:4px">${esc(y.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(y.d)}</p></div>${when(y)}<span class="cdt">${esc(countdown(e.ts))}</span></article>`}).join("")}</div>`:"")}
 
 function renderPast(id,list,isEvent){const t=T[L];
  $(id).innerHTML=list.map(e=>{const x=e[L],isYt=e.link&&e.link.includes("youtube");
-  return `<article class="card${e.poster?" poster":""}"><div class="pic"><img src="${e.img}" alt="${esc(x.t)}" loading="lazy">${!isEvent?`<span class="play"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>`:""}</div><div class="in"><h3>${esc(x.t)}</h3>
+  return `<article class="card${e.poster?" poster":""}"><div class="pic"><img src="${typeof e.poster==="string"?e.poster:e.img}" alt="${esc(x.t)}" loading="lazy">${!isEvent?`<span class="play"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>`:""}</div><div class="in"><h3>${esc(x.t)}</h3>
   ${x.when||x.loc?`<dl class="facts">${x.when?`<dt>${esc(t.fDate)}</dt><dd>${esc(x.when)}</dd>`:""}${x.loc?`<dt>${esc(t.fLoc)}</dt><dd>${esc(x.loc)}</dd>`:""}${x.classes?`<dt>${esc(t.fClass)}</dt><dd>${esc(x.classes)}</dd>`:""}</dl>`:""}
   <p>${esc(x.d)}</p>${e.link?`<a class="go" href="${esc(e.link)}" ${ext}>${esc(isEvent?(isYt?t.srcYt:t.srcIg):t.watchVid)}</a>`:""}</div></article>`}).join("");
  resetRail(id)}
